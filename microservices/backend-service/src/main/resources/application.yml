@@ -1,0 +1,18 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: backend-service
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${OAUTH2_ISSUER_URI:http://localhost:8080/realms/demo}
+          # Alternative: configure JWK Set URI directly
+          # jwk-set-uri: ${JWK_SET_URI:http://localhost:8080/realms/demo/protocol/openid-connect/certs}
+
+logging:
+  level:
+    org.springframework.security: INFO
+    com.example: DEBUG

@@ -1,0 +1,30 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: processing-service
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${OAUTH2_ISSUER_URI:http://localhost:8080/realms/demo}
+      client:
+        registration:
+          backend-service:
+            client-id: ${CLIENT_ID:processing-service}
+            client-secret: ${CLIENT_SECRET:processing-service-secret}
+            authorization-grant-type: client_credentials
+            scope: openid, profile
+        provider:
+          backend-service:
+            issuer-uri: ${OAUTH2_ISSUER_URI:http://localhost:8080/realms/demo}
+
+services:
+  backend:
+    url: ${BACKEND_SERVICE_URL:http://localhost:8083}
+
+logging:
+  level:
+    org.springframework.security: INFO
+    com.example: DEBUG
